@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BookOpen, Users, ClipboardCheck, TrendingUp } from 'lucide-react';
+import { BookOpen, Users, ClipboardCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './inicio.css';
 
@@ -7,8 +7,7 @@ export default function Inicio() {
     const [stats, setStats] = useState({
         totalCursos: 0,
         totalEstudiantes: 0,
-        totalInscripciones: 0,
-        cursosActivos: 0
+        totalInscripciones: 0
     });
 
     const [cursosRecientes, setCursosRecientes] = useState([]);
@@ -23,8 +22,7 @@ export default function Inicio() {
         setStats({
             totalCursos: cursos.length,
             totalEstudiantes: estudiantes.length,
-            totalInscripciones: inscripciones.length,
-            cursosActivos: cursos.length 
+            totalInscripciones: inscripciones.length
         });
         const cursosConEstudiantes = cursos.map(curso => {
             const cantidadEstudiantes = inscripciones.filter(
@@ -94,18 +92,6 @@ export default function Inicio() {
                             <div className="stat-info">
                                 <p className="stat-label">Inscripciones</p>
                                 <p className="stat-value">{stats.totalInscripciones}</p>
-                            </div>
-                        </div>
-                    </Link>
-
-                    <Link to="/cursos" style={{ textDecoration: 'none' }}>
-                        <div className="stat-card">
-                            <div className="stat-icon stat-icon-pink">
-                                <TrendingUp size={32} />
-                            </div>
-                            <div className="stat-info">
-                                <p className="stat-label">Cursos Activos</p>
-                                <p className="stat-value">{stats.cursosActivos}</p>
                             </div>
                         </div>
                     </Link>

@@ -5,7 +5,7 @@ import CursosContextApi from './paginas/CursosContextApi';
 import EstudiantesContextApi from './paginas/EstudiantesContextApi';
 import InscripcionCursos from './componentes/InscripcionCursos/InscripcionCursos';
 import GestionTareas from './componentes/Tareas/GestionTareas';
-import { BookOpen, Users, ClipboardCheck, ClipboardList, Home } from 'lucide-react';
+import { BookOpen, Users, ClipboardCheck, ClipboardList, Home,GraduationCap } from 'lucide-react';
 import './App.css'; 
 
 function App() {
@@ -26,7 +26,8 @@ function App() {
           <div className="nav-container">
             {/* Logo */}
             <Link to="/" className="nav-logo" onClick={cerrarMenu}>
-              🎓 MiAula
+              <GraduationCap size={20}  />
+              <span>MiAula</span>
             </Link>
 
             {/* Botón hamburguesa */}
