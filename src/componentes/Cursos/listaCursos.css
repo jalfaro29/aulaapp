@@ -1,0 +1,277 @@
+/* Contenedor principal */
+.tabla-cursos-container {
+  width: 100%;
+  padding: 1rem;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+.tabla-cursos-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.tabla-cursos-titulo {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+/* Estilos de tabla para desktop */
+.tabla-desktop {
+  display: none;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-header {
+  background-color: #2563eb;
+  color: white;
+}
+
+.tabla-header th {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tabla-body tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s;
+}
+
+.tabla-body tr:hover {
+  background-color: #f9fafb;
+}
+
+.tabla-body td {
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+.columna-titulo {
+  font-weight: 500;
+  color: #111827;
+}
+
+.columna-descripcion,
+.columna-profesor {
+  color: #4b5563;
+}
+
+.columna-categoria {
+  color: #4b5563;
+}
+
+.badge-categoria {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #dbeafe;
+  color: #1e40af;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Estilos de tarjetas para móvil */
+.tabla-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.curso-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+.card-titulo {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.card-descripcion {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.75rem;
+}
+
+.card-categoria-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-profesor {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.profesor-label {
+  font-weight: 600;
+}
+
+/* Mensaje vacío */
+.mensaje-vacio {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  text-align: center;
+}
+
+.mensaje-vacio p {
+  color: #6b7280;
+  font-size: 1.125rem;
+}
+
+/* Columna de acciones en la tabla desktop */
+.columna-acciones {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Botones de acción */
+.btn-editar,
+.btn-eliminar {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-editar {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-editar:hover {
+  background-color: #2563eb;
+}
+
+.btn-eliminar {
+  background-color: #ef4444;
+  color: white;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+}
+
+/* Acciones en tarjetas móviles */
+.card-acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+}
+
+.btn-paginacion {
+    padding: 0.5rem 1rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-paginacion:hover:not(:disabled) {
+    background-color: #2563eb;
+}
+
+.btn-paginacion:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.numeros-pagina {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.btn-numero-pagina {
+    padding: 0.5rem 0.75rem;
+    background-color: white;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 2.5rem;
+}
+
+.btn-numero-pagina:hover {
+    background-color: #f3f4f6;
+    border-color: #3b82f6;
+}
+
+.btn-numero-pagina.activo {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.info-paginacion {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .paginacion {
+        flex-wrap: wrap;
+    }
+    
+    .numeros-pagina {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+}
+
+/* Media queries para responsive */
+@media (min-width: 768px) {
+  .tabla-desktop {
+    display: block;
+  }
+  
+  .tabla-mobile {
+    display: none;
+  }
+}

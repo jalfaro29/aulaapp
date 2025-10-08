@@ -1,0 +1,101 @@
+/* Estilos para el contenedor principal */
+.formulario-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  box-sizing: border-box;
+}
+
+/* Estilos del formulario */
+.formulario {
+  background-color: #ffffff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Estilos para los inputs */
+.formulario input {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Contenedor de botones */
+.formulario button[type="submit"],
+.formulario .boton-cancelar {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Botón Guardar/Actualizar */
+.formulario button[type="submit"] {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.formulario button[type="submit"]:hover {
+    background-color: #2563eb;
+}
+
+/* Botón Cancelar */
+.formulario .boton-cancelar {
+    background-color: #6b7280;
+    color: white;
+    margin-left: 0.5rem;
+}
+
+.formulario .boton-cancelar:hover {
+    background-color: #4b5563;
+}
+
+/* Eliminar los <br/> y usar esta clase para agrupar botones */
+.formulario-botones {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.btn-agregar-curso{
+  background-color:#2563eb ;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.02s;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+.contenedor-btn-agregarCurso{
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+/* Responsive: en pantallas pequeñas */
+@media (max-width: 600px) {
+  .formulario {
+    padding: 1.5rem;
+  }
+
+  .formulario input,
+  .formulario button {
+    font-size: 0.95rem;
+    padding: 0.65rem;
+  }
+}
