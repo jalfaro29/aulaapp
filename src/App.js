@@ -3,9 +3,9 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Inicio from './componentes/Inicio/Inicio';
 import CursosContextApi from './paginas/CursosContextApi';
 import EstudiantesContextApi from './paginas/EstudiantesContextApi';
-import InscripcionCursos from './componentes/InscripcionCursos/InscripcionCursos';
 import GestionTareas from './componentes/Tareas/GestionTareas';
 import { BookOpen, Users, ClipboardCheck, ClipboardList, Home,GraduationCap } from 'lucide-react';
+import AppProviders from './paginas/AppProviders';
 import './App.css'; 
 
 function App() {
@@ -69,7 +69,7 @@ function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/cursos" element={<CursosContextApi />} />
           <Route path="/estudiantes" element={<EstudiantesContextApi />} />
-          <Route path="/inscripcion" element={<InscripcionCursos />} />
+          <Route path="/inscripcion" element={<AppProviders />} />
           <Route path="/tareas" element={<GestionTareas />} />
 
         </Routes>

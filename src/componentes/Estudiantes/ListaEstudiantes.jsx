@@ -10,7 +10,13 @@ export default function ListaEstudiantes() {
     const {listaEstudiantes,setListaEstudiantes} = useContext(EstudiantesContext);
     const [estudiante,setEstudiante] = useState();
     const [modalAbierto, setModalAbierto] = useState(false);
+    const [busqueda, setBusqueda] = useState('');
 
+    const estudiantesFiltrados = listaEstudiantes.filter(est => 
+      est.nombre.toLowerCase().includes(busqueda.toLowerCase())
+    );
+
+    
 
     const [paginaActual, setPaginaActual] = useState(1);
     const estudiantesPorPagina = 5; 
@@ -18,12 +24,11 @@ export default function ListaEstudiantes() {
    
     const indiceUltimoCurso = paginaActual * estudiantesPorPagina;
     const indicePrimerCurso = indiceUltimoCurso - estudiantesPorPagina;
-    const estudiantesActuales = listaEstudiantes.slice(indicePrimerCurso, indiceUltimoCurso);
+    const estudiantesActuales = estudiantesFiltrados.slice(indicePrimerCurso, indiceUltimoCurso);
     
     
-    const totalPaginas = Math.ceil(listaEstudiantes.length / estudiantesPorPagina);
-
-   
+    const totalPaginas = Math.ceil(estudiantesFiltrados.length / estudiantesPorPagina);
+ 
     const irAPagina = (numeroPagina) => {
         setPaginaActual(numeroPagina);
     };
@@ -84,7 +89,18 @@ export default function ListaEstudiantes() {
       <div className="tabla-cursos-container">
         <div className="tabla-cursos-wrapper">
           <h1 className="tabla-cursos-titulo">Lista de Estudiantes</h1>
-          
+          <div className="buscador-estudiantes">
+            <input
+              type="text"
+              placeholder="Buscar por nombre..."
+              value={busqueda}
+              onChange={(e) => {
+                setBusqueda(e.target.value);
+                setPaginaActual(1);
+              }}
+              className="input-buscador"
+            />
+          </div>
           
           <div className="tabla-desktop">
             <table className="tabla">
@@ -159,7 +175,7 @@ export default function ListaEstudiantes() {
             
             {listaEstudiantes.length > 0 && (
                 <div className="info-paginacion">
-                    Mostrando {indicePrimerCurso + 1} - {Math.min(indiceUltimoCurso, listaEstudiantes.length)} de {listaEstudiantes.length} cursos
+                    Mostrando {indicePrimerCurso + 1} - {Math.min(indiceUltimoCurso, listaEstudiantes.length)} de {listaEstudiantes.length} estudiantes
                 </div>
             )}
           </div>
@@ -172,16 +188,16 @@ export default function ListaEstudiantes() {
         </div>
       </div>
       
-            <Modal isOpen={modalAbierto} onClose={cerrarModal}>
-                <h2 style={{marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: 'bold'}}>
-                    Editar Estudiante
-                </h2>
-                <FormularioEstudiantes
-                estudiante={estudiante}
-                esModal={true}
-                cerrarModal={cerrarModal}
-                />
-            </Modal>
+        <Modal isOpen={modalAbierto} onClose={cerrarModal}>
+            <h2 style={{marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: 'bold'}}>
+                Editar Estudiante
+            </h2>
+            <FormularioEstudiantes
+            estudiante={estudiante}
+            esModal={true}
+            cerrarModal={cerrarModal}
+            />
+        </Modal>
     </>
   );
 }

@@ -275,3 +275,16 @@
     display: none;
   }
 }
+.buscador-estudiantes {
+  margin: 1rem 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.input-buscador {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 1rem;
+}

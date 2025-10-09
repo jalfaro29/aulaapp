@@ -10,6 +10,11 @@ export default function ListaCursos() {
     const {listaCursos,setListaCursos} = useContext(CursosContext);
     const [curso,setCurso] = useState();
     const [modalAbierto, setModalAbierto] = useState(false);
+    const [busqueda, setBusqueda] = useState('');
+
+    const cursosFiltrados = listaCursos.filter(curso => 
+      curso.titulo.toLowerCase().includes(busqueda.toLowerCase())
+    );
 
     
     const [paginaActual, setPaginaActual] = useState(1);
@@ -18,10 +23,10 @@ export default function ListaCursos() {
     
     const indiceUltimoCurso = paginaActual * cursosPorPagina;
     const indicePrimerCurso = indiceUltimoCurso - cursosPorPagina;
-    const cursosActuales = listaCursos.slice(indicePrimerCurso, indiceUltimoCurso);
+    const cursosActuales = cursosFiltrados.slice(indicePrimerCurso, indiceUltimoCurso);
     
    
-    const totalPaginas = Math.ceil(listaCursos.length / cursosPorPagina);
+    const totalPaginas = Math.ceil(cursosFiltrados.length / cursosPorPagina);
 
   
     const irAPagina = (numeroPagina) => {
@@ -69,7 +74,7 @@ export default function ListaCursos() {
               });
           };
       const editeCurso = (idCurso) =>{
-        const curso = listaCursos.find(curso => curso.id !== idCurso);
+        const curso = listaCursos.find(curso => curso.id === idCurso);
         setCurso(curso);
         setModalAbierto(true);
       } 
@@ -81,14 +86,25 @@ export default function ListaCursos() {
     for (let i = 1; i <= totalPaginas; i++) {
         numeroPaginas.push(i);
     }
-console.log('Lista de cursos',listaCursos);
+
   return (
     <>
       <div className="tabla-cursos-container">
         <div className="tabla-cursos-wrapper">
           <h1 className="tabla-cursos-titulo">Lista de Cursos</h1>
-          
-          {/* Vista de tabla para pantallas grandes */}
+          <div className="buscador-estudiantes">
+            <input
+              type="text"
+              placeholder="Buscar por título..."
+              value={busqueda}
+              onChange={(e) => {
+                setBusqueda(e.target.value);
+                setPaginaActual(1);
+              }}
+              className="input-buscador"
+            />
+          </div>
+ 
           <div className="tabla-desktop">
             <table className="tabla">
               <thead className="tabla-header">
@@ -159,14 +175,14 @@ console.log('Lista de cursos',listaCursos);
                 </div>
             )}
 
-            {/* Info de paginación */}
+  
             {listaCursos.length > 0 && (
                 <div className="info-paginacion">
                     Mostrando {indicePrimerCurso + 1} - {Math.min(indiceUltimoCurso, listaCursos.length)} de {listaCursos.length} cursos
                 </div>
             )}
           </div>
-          {/* Mensaje cuando no hay cursos */}
+
           {listaCursos.length === 0 && (
             <div className="mensaje-vacio">
               <p>No hay cursos disponibles</p>
@@ -174,17 +190,17 @@ console.log('Lista de cursos',listaCursos);
           )}
         </div>
       </div>
-       {/* Modal para editar */}
-            <Modal isOpen={modalAbierto} onClose={cerrarModal}>
-                <h2 style={{marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: 'bold'}}>
-                    Editar Curso
-                </h2>
-                <FormularioCursos 
-                    curso={curso}
-                    esModal={true}
-                    cerrarModal={cerrarModal}
-                />
-            </Modal>
+ 
+        <Modal isOpen={modalAbierto} onClose={cerrarModal}>
+            <h2 style={{marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: 'bold'}}>
+                Editar Curso
+            </h2>
+            <FormularioCursos 
+                curso={curso}
+                esModal={true}
+                cerrarModal={cerrarModal}
+            />
+        </Modal>
     </>
   );
 }

@@ -2,16 +2,44 @@ import { useState, useEffect } from 'react';
 import './inscripcion.css';
 import Alerta from 'sweetalert2';
 import UseFechaActual from '../../hooks/UseFechaActual';
+import { UseContextCompleto } from '../../hooks/UseContextCompleto';
 
 
 export default function InscripcionCursos() {
-    const [ listaCursos, setListaCursos] = useState([]);
-    const [listaEstudiantes, setListaEstudiantes]   = useState([]);
+    const { listaCursos, listaEstudiantes} = UseContextCompleto();
     const [inscripciones, setInscripciones] = useState([]);
     
     const [estudianteSeleccionado, setEstudianteSeleccionado] = useState('');
     const [cursoSeleccionado, setCursoSeleccionado] = useState('');
     const [fechaInscripcion, setFechaInscripcion,resetearFecha] = UseFechaActual();
+
+    const [paginaActual, setPaginaActual] = useState(1);
+    const inscripcionesPorPagina = 5; 
+
+   
+    const indiceUltimaInscripcion = paginaActual * inscripcionesPorPagina;
+    const indicePrimeraInscripcion = indiceUltimaInscripcion - inscripcionesPorPagina;
+    const inscripcionesActuales = inscripciones.slice(indicePrimeraInscripcion, indiceUltimaInscripcion);
+    
+    
+    const totalPaginas = Math.ceil(inscripciones.length / inscripcionesPorPagina);
+
+   
+    const irAPagina = (numeroPagina) => {
+        setPaginaActual(numeroPagina);
+    };
+
+    const paginaSiguiente = () => {
+        if (paginaActual < totalPaginas) {
+            setPaginaActual(paginaActual + 1);
+        }
+    };
+
+    const paginaAnterior = () => {
+        if (paginaActual > 1) {
+            setPaginaActual(paginaActual - 1);
+        }
+    };
 
      useEffect(() => {
         const cargueDatos = (nombreVariable, guardeDato) => {
@@ -27,15 +55,17 @@ export default function InscripcionCursos() {
         };
 
         cargueDatos('inscripciones', setInscripciones);
-        cargueDatos('estudiantes', setListaEstudiantes);
-        cargueDatos('cursos', setListaCursos);
     }, []);
 
     const inscribirEstudiante = (e) => {
         e.preventDefault();
 
         if (!estudianteSeleccionado || !cursoSeleccionado) {
-            alert('Debe seleccionar un estudiante y un curso');
+            Alerta.fire(
+                    '¡Error!',
+                    'Debe seleccionar un estudiante y un curso.',
+                    'error'
+                );
             return;
         }
 
@@ -73,7 +103,11 @@ export default function InscripcionCursos() {
          setInscripciones(nuevasInscripciones);
          localStorage.setItem('inscripciones', JSON.stringify(nuevasInscripciones));
  
-     
+       Alerta.fire(
+                    '¡Inscrito!',
+                    'El estudiante fue inscrito con éxito.',
+                    'success'
+                );
         setEstudianteSeleccionado('');
         setCursoSeleccionado('');
         resetearFecha();
@@ -94,6 +128,10 @@ export default function InscripcionCursos() {
                 const nuevas = inscripciones.filter(i => i.id !== id);
                 setInscripciones(nuevas);
                 localStorage.setItem('inscripciones', JSON.stringify(nuevas));
+                const nuevasTotalPaginas = Math.ceil(inscripcionesActuales.length / inscripcionesPorPagina);
+                    if (paginaActual > nuevasTotalPaginas && nuevasTotalPaginas > 0) {
+                        setPaginaActual(nuevasTotalPaginas);
+                    }
                 
                 Alerta.fire(
                     '¡Eliminado!',
@@ -103,7 +141,10 @@ export default function InscripcionCursos() {
             }
         });
     };
-
+    const numeroPaginas = [];
+    for (let i = 1; i <= totalPaginas; i++) {
+        numeroPaginas.push(i);
+    }
     return (
         <div className="inscripcion-container">
             <h1 className="inscripcion-titulo">Inscripción de Estudiantes</h1>
@@ -164,35 +205,69 @@ export default function InscripcionCursos() {
                 {inscripciones.length === 0 ? (
                     <p className="mensaje-vacio">No hay inscripciones registradas</p>
                 ) : (
-                    <table className="tabla">
-                        <thead>
-                            <tr>
-                                <th>Estudiante</th>
-                                <th>Cédula</th>
-                                <th>Curso</th>
-                                <th>Fecha</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {inscripciones.map(inscripcion => (
-                                <tr key={inscripcion.id}>
-                                    <td>{inscripcion.estudianteNombre}</td>
-                                    <td>{inscripcion.estudianteCedula}</td>
-                                    <td>{inscripcion.cursoTitulo}</td>
-                                    <td>{inscripcion.fechaInscripcion}</td>
-                                    <td>
-                                        <button 
-                                            className="btn-eliminar"
-                                            onClick={() => elimineInscripcion(inscripcion.id,inscripcion.estudianteNombre)}
-                                        >
-                                            Eliminar
-                                        </button>
-                                    </td>
+                     <>
+                        <table className="tabla">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>Cédula</th>
+                                    <th>Curso</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {inscripcionesActuales.map(inscripcion => (
+                                    <tr key={inscripcion.id}>
+                                        <td>{inscripcion.estudianteNombre}</td>
+                                        <td>{inscripcion.estudianteCedula}</td>
+                                        <td>{inscripcion.cursoTitulo}</td>
+                                        <td>{inscripcion.fechaInscripcion}</td>
+                                        <td>
+                                            <button 
+                                                className="btn-eliminar"
+                                                onClick={() => elimineInscripcion(inscripcion.id,inscripcion.estudianteNombre)}
+                                            >
+                                                Eliminar
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        <div className="paginacion">
+                            <button 
+                                className="btn-paginacion"
+                                onClick={paginaAnterior}
+                                disabled={paginaActual === 1}
+                            >
+                                Anterior
+                            </button>
+
+                            <div className="numeros-pagina">
+                                {numeroPaginas.map(numero => (
+                                    <button
+                                        key={numero}
+                                        className={`btn-numero-pagina ${paginaActual === numero ? 'activo' : ''}`}
+                                        onClick={() => irAPagina(numero)}
+                                    >
+                                        {numero}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <button 
+                                className="btn-paginacion"
+                                onClick={paginaSiguiente}
+                                disabled={paginaActual === totalPaginas}
+                            >
+                                Siguiente
+                            </button>
+                        </div>
+                        <div className="info-paginacion">
+                            Mostrando {indicePrimeraInscripcion + 1} - {Math.min(indiceUltimaInscripcion, inscripciones.length)} de {inscripciones.length} inscripciones
+                        </div>
+                    </>
                 )}
             </div>
         </div>

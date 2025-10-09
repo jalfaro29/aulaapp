@@ -10,14 +10,13 @@ export default function FormularioCursos({curso,esModal,cerrarModal}){
   
     useEffect(() => {
           if (esModal) {
-                setMostrarFormulario(true); // o la lógica que tengas
+                setMostrarFormulario(true); 
           }
     }, [esModal]);
 
     const mostrarAgregarCurso = () => {
-        setMostrarFormulario(!mostrarFormulario); // Cambia entre true y false
+        setMostrarFormulario(!mostrarFormulario); 
     };
-
 
     const titulo = useInput(curso ? curso.titulo : "");
     const descripcion = useInput(curso ? curso.descripcion : "");
